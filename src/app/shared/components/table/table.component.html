@@ -1,0 +1,53 @@
+<table class="table">
+  <thead class="table__head">
+    <tr>
+      @for (col of columns(); track col.key) {
+        <th class="table__th">
+          {{ col.label }}
+          @if (col.tooltip) {
+            <span
+              class="table__tooltip-icon"
+              [appTooltip]="col.tooltip"
+            >i</span>
+          }
+        </th>
+      }
+      @if (actionsTemplate()) {
+        <th class="table__th table__th--actions"></th>
+      }
+    </tr>
+  </thead>
+  <tbody class="table__body">
+    @for (row of data(); track $index) {
+      <tr class="table__row">
+        @for (col of columns(); track col.key) {
+          <td class="table__td" [attr.data-label]="col.label">
+            @switch (col.type) {
+              @case ('image') {
+                <img
+                  class="table__img"
+                  [src]="row[col.key]"
+                  [alt]="row['name']"
+                  loading="lazy"
+                  width="60"
+                  height="40"
+                />
+              }
+              @case ('date') {
+                {{ row[col.key] | dateFormat }}
+              }
+              @default {
+                {{ row[col.key] }}
+              }
+            }
+          </td>
+        }
+        <td class="table__td table__td--actions" data-label="Acciones">
+          @if (actionsTemplate(); as tmpl) {
+            <ng-container *ngTemplateOutlet="tmpl; context: { $implicit: row }" />
+          }
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

@@ -10,6 +10,14 @@
 /node_modules
 npm-debug.log
 yarn-error.log
+*.log
+
+# Angular
+/.angular/
+
+# Environment files
+*.env
+/environment.prod.ts
 
 # IDEs and editors
 .idea/

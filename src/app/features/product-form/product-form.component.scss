@@ -1,0 +1,168 @@
+.product-form {
+  max-width: 800px;
+  margin: 100px auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  &__title {
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #333;
+  }
+
+  &__back {
+    background: none;
+    border: none;
+    color: #1976d2;
+    cursor: pointer;
+    font-size: 14px;
+    padding: 0 0 12px;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 16px;
+    margin: 0 auto;
+
+    &__title {
+      font-size: 20px;
+      margin-bottom: 16px;
+    }
+  }
+
+  &__loading {
+    text-align: center;
+    color: #666;
+    padding: 40px;
+  }
+
+  &__error {
+    text-align: center;
+    color: #d32f2f;
+    padding: 12px;
+    background: #fbe9e7;
+    border-radius: 6px;
+    margin-bottom: 16px;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    @media (max-width: 768px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #444;
+    margin-bottom: 6px;
+  }
+
+  &__input {
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+
+    &:focus {
+      border-color: #666;
+    }
+
+    &--error {
+      border-color: #d32f2f;
+    }
+
+    &:disabled {
+      background: #f5f5f5;
+      color: #999;
+    }
+
+    &[readonly] {
+      background: #f9f9f9;
+      color: #666;
+    }
+  }
+
+  &__field-error {
+    color: #d32f2f;
+    font-size: 12px;
+    margin-top: 4px;
+  }
+
+  &__logo-preview {
+    width: 120px;
+    margin-top: 8px;
+    border-radius: 6px;
+    border: 1px solid #e0e0e0;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 32px;
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 12px;
+    }
+  }
+
+  &__btn {
+    padding: 12px 32px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+
+    @media (max-width: 768px) {
+      width: 100%;
+    }
+
+    &--reset {
+      background: #e0e0e0;
+      color: #333;
+
+      &:hover {
+        background: #d0d0d0;
+      }
+    }
+
+    &--submit {
+      background: #fbc02d;
+      color: #333;
+
+      &:hover:not(:disabled) {
+        background: #f9a825;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  &__date-text {
+    font-size: 13px;
+    color: #666;
+    margin-top: 4px;
+  }
+}

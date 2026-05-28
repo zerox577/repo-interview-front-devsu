@@ -1,0 +1,7 @@
+<input
+  type="text"
+  class="search-box"
+  [ngModel]="query()"
+  (ngModelChange)="query.set($event); onInput()"
+  placeholder="Search..."
+/>

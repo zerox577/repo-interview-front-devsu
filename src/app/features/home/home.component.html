@@ -1,0 +1,46 @@
+<div class="home">
+  <header class="home__header">
+    <app-search-box (search)="onSearch($event)" />
+    <button class="home__add-btn" (click)="onAdd()">Agregar</button>
+  </header>
+
+  @if (loading()) {
+    <p class="home__loading">Cargando productos...</p>
+  }
+
+  @if (error(); as errMsg) {
+    <p class="home__error">{{ errMsg }}</p>
+  }
+
+  @if (!loading() && !error()) {
+    <app-table
+      [columns]="columns"
+      [data]="products()"
+      [actionsTemplate]="actionsTmpl"
+    />
+
+    <app-paginator
+      [total]="total()"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      (pageSizeChange)="onPageSizeChange($event)"
+      (pageIndexChange)="onPageIndexChange($event)"
+    />
+  }
+</div>
+
+<ng-template #actionsTmpl let-product>
+  <app-context-menu
+    [product]="product"
+    (edit)="onEdit($event)"
+    (delete)="onDeleteRequest($event)"
+  />
+</ng-template>
+
+@if (productToDelete(); as product) {
+  <app-product-delete
+    [product]="product"
+    (confirm)="onDeleteConfirm()"
+    (cancel)="onDeleteCancel()"
+  />
+}
