@@ -1,0 +1,10 @@
+<div class="context-menu">
+  <button class="context-menu__trigger" (click)="toggle($event)">⋮</button>
+
+  @if (open()) {
+    <div class="context-menu__dropdown" (click)="$event.stopPropagation()">
+      <button class="context-menu__item" (click)="onEdit()">Editar</button>
+      <button class="context-menu__item context-menu__item--danger" (click)="onDelete()">Eliminar</button>
+    </div>
+  }
+</div>

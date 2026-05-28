@@ -1,0 +1,137 @@
+<div class="product-form">
+  @if (!isEdit()) {
+    <button class="product-form__back" (click)="goBack()">Volver</button>
+  }
+  <h1 class="product-form__title">{{ isEdit() ? 'Editar' : 'Registrar' }} Producto</h1>
+
+  @if (loading()) {
+    <p class="product-form__loading">Cargando producto...</p>
+  } @else {
+    @if (error(); as errMsg) {
+      <p class="product-form__error">{{ errMsg }}</p>
+    }
+
+    <form class="product-form__form" (ngSubmit)="onSubmit()" #form="ngForm">
+      <div class="product-form__grid">
+        @if (isEdit()) {
+          <div class="product-form__field">
+            <label class="product-form__label" for="id">ID</label>
+            <input
+              id="id"
+              type="text"
+              class="product-form__input"
+              [class.product-form__input--error]="idTouched() && idError"
+              [ngModel]="id()"
+              (ngModelChange)="id.set($event); onIdChange()"
+              name="id"
+              [disabled]="isEdit()"
+              maxlength="10"
+            />
+            @if (idTouched() && idError) {
+              <p class="product-form__field-error">{{ idError }}</p>
+            }
+          </div>
+        }
+
+        <div class="product-form__field">
+          <label class="product-form__label" for="name">Nombre</label>
+          <input
+            id="name"
+            type="text"
+            class="product-form__input"
+            [class.product-form__input--error]="name() && nameError"
+            [ngModel]="name()"
+            (ngModelChange)="name.set($event)"
+            name="name"
+            maxlength="100"
+          />
+          @if (name() && nameError) {
+            <p class="product-form__field-error">{{ nameError }}</p>
+          }
+        </div>
+
+        <div class="product-form__field">
+          <label class="product-form__label" for="description">Descripción</label>
+          <input
+            id="description"
+            type="text"
+            class="product-form__input"
+            [class.product-form__input--error]="description() && descriptionError"
+            [ngModel]="description()"
+            (ngModelChange)="description.set($event)"
+            name="description"
+            maxlength="200"
+          />
+          @if (description() && descriptionError) {
+            <p class="product-form__field-error">{{ descriptionError }}</p>
+          }
+        </div>
+
+        <div class="product-form__field">
+          <label class="product-form__label" for="logo">Logo</label>
+          <select
+            id="logo"
+            class="product-form__input"
+            [class.product-form__input--error]="logo() && logoError"
+            [ngModel]="logo()"
+            (ngModelChange)="logo.set($event)"
+            name="logo"
+          >
+            <option value="" disabled>Seleccione una tarjeta</option>
+            @for (opt of logoOptions; track opt.url) {
+              <option [value]="opt.url">{{ opt.name }}</option>
+            }
+          </select>
+          @if (logo()) {
+            <img class="product-form__logo-preview" [src]="logo()" alt="Visa" />
+          }
+          @if (logo() && logoError) {
+            <p class="product-form__field-error">{{ logoError }}</p>
+          }
+        </div>
+
+        <div class="product-form__field">
+          <label class="product-form__label" for="dateRelease">Fecha de Liberación</label>
+          <input
+            id="dateRelease"
+            type="date"
+            class="product-form__input"
+            [class.product-form__input--error]="dateReleaseTouched() && dateRelease() && dateReleaseError"
+            [ngModel]="dateReleaseStr"
+            (ngModelChange)="onDateReleaseInput($event)"
+            name="dateRelease"
+          />
+          @if (dateReleaseTouched() && dateRelease() && dateReleaseError) {
+            <p class="product-form__field-error">{{ dateReleaseError }}</p>
+          }
+        </div>
+
+        <div class="product-form__field">
+          <label class="product-form__label" for="dateRevision">Fecha de Revisión</label>
+          <input
+            id="dateRevision"
+            type="date"
+            class="product-form__input"
+            [class.product-form__input--error]="dateRevision() && dateRevisionError"
+            [ngModel]="dateRevisionStr"
+            (ngModelChange)="onDateRevisionInput($event)"
+            name="dateRevision"
+            readonly
+          />
+          @if (dateRevision() && dateRevisionError) {
+            <p class="product-form__field-error">{{ dateRevisionError }}</p>
+          }
+        </div>
+      </div>
+
+      <div class="product-form__actions">
+        <button type="button" class="product-form__btn product-form__btn--reset" (click)="isEdit() ? goBack() : onReset()">
+          {{ isEdit() ? 'Volver' : 'Reiniciar' }}
+        </button>
+        <button type="submit" class="product-form__btn product-form__btn--submit" [disabled]="!isValid || submitting()">
+          {{ isEdit() ? 'Actualizar' : 'Agregar' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>
