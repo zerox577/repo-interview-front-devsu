@@ -83,7 +83,7 @@
             }
           </select>
           @if (logo()) {
-            <img class="product-form__logo-preview" [src]="logo()" alt="Visa" loading="lazy" width="200" height="113" />
+            <img class="product-form__logo-preview" [src]="logo()" alt="Visa" loading="lazy"  />
           }
           @if (logo() && logoError) {
             <p class="product-form__field-error">{{ logoError }}</p>
